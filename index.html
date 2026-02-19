@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentTrack AI | Research Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            bg: '#0f0f1a',
+                            card: '#1a1a2e',
+                            accent: '#4f46e5',
+                            pink: '#ec4899',
+                            cyan: '#06b6d4',
+                            purple: '#a855f7',
+                            green: '#22c55e',
+                            orange: '#f97316'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer base {
+            body {
+                @apply bg-brand-bg text-slate-300 font-sans;
+            }
+            h1, h2, h3, h4 { @apply font-display; }
+        }
+        @layer components {
+            .glass {
+                @apply bg-white/5 backdrop-blur-md border border-white/10;
+            }
+            .cyber-card {
+                @apply bg-brand-card border border-white/5 rounded-2xl p-6 transition-all duration-300 hover:border-brand-accent/50 hover:shadow-2xl hover:shadow-brand-accent/10;
+            }
+            .text-gradient-purple { @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-accent via-brand-purple to-brand-pink; }
+            .btn-cyber {
+                @apply px-6 py-3 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 hover:scale-105 active:scale-95;
+            }
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div
+                    class="w-10 h-10 bg-brand-accent rounded-lg flex items-center justify-center shadow-lg shadow-brand-accent/20">
+                    <i data-lucide="brain" class="text-white w-6 h-6"></i>
+                </div>
+                <span class="text-xl font-black text-white tracking-tighter">SENT<span
+                        class="text-brand-accent">TRACK</span></span>
+            </div>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#hero"
+                    class="text-xs font-bold uppercase tracking-widest text-white hover:text-brand-accent transition-colors">Hero</a>
+                <a href="#problem"
+                    class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors">Problem</a>
+                <a href="#goals"
+                    class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors">Goals</a>
+                <a href="#data"
+                    class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors">Data</a>
+                <a href="#tech"
+                    class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors">Tech</a>
+                <a href="#pipeline"
+                    class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors">Pipeline</a>
+                <a href="#dashboard"
+                    class="text-xs font-bold uppercase tracking-widest text-slate-400 hover:text-white transition-colors">Live
+                    API</a>
+            </div>
+            <button class="btn-cyber bg-brand-accent text-white px-5 py-2 text-sm">
+                Get Report
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center pt-24 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-1/4 -left-20 w-96 h-96 bg-brand-accent/20 rounded-full blur-[120px] animate-pulse">
+            </div>
+            <div
+                class="absolute bottom-1/4 -right-20 w-96 h-96 bg-brand-purple/20 rounded-full blur-[120px] animate-pulse">
+            </div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right">
+                <div
+                    class="inline-flex items-center gap-2 py-1 px-3 rounded-full bg-white/5 border border-white/10 text-brand-cyan text-[10px] font-black tracking-widest uppercase mb-6">
+                    <span class="w-2 h-2 bg-brand-cyan rounded-full animate-ping"></span>
+                    Minor Research Project 2025-26
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-black text-white leading-[0.9] mb-8 tracking-tighter">
+                    Sentiment <br /> <span class="text-gradient-purple">Analysis</span> Core
+                </h1>
+                <p class="text-xl text-slate-400 mb-10 max-w-xl leading-relaxed">
+                    A complete system that reads social media posts, understands <span
+                        class="text-brand-green font-bold">Positive</span>/<span
+                        class="text-brand-pink font-bold">Negative</span>/<span
+                        class="text-brand-orange font-bold">Neutral</span> sentiment, and displays live results on an
+                    interactive dashboard.
+                </p>
+                <div class="flex flex-wrap gap-3 mb-12">
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-white uppercase">NLP</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-white uppercase">Machine
+                        Learning</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-white uppercase">BERT</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-white uppercase">Python</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-white uppercase">React.js</span>
+                    <span
+                        class="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold text-white uppercase">MongoDB</span>
+                </div>
+                <div class="flex gap-4">
+                    <button class="btn-cyber bg-brand-accent text-white py-4 px-8 text-lg">
+                        <i data-lucide="play" class="fill-current"></i>
+                        Live Preview
+                    </button>
+                    <button class="btn-cyber bg-white/5 text-white py-4 px-8 text-lg border border-white/10">
+                        <i data-lucide="book-open"></i>
+                        Documentation
+                    </button>
+                </div>
+            </div>
+            <div class="hidden lg:block relative" data-aos="fade-left">
+                <div class="relative z-10 glass p-4 rounded-3xl border border-white/5 shadow-2xl">
+                    <div
+                        class="bg-brand-bg rounded-2xl p-8 aspect-[4/3] flex flex-col justify-center items-center text-center">
+                        <div class="relative w-48 h-48 mb-6">
+                            <div class="absolute inset-0 border-4 border-brand-accent/20 rounded-full"></div>
+                            <div class="absolute inset-0 border-t-4 border-brand-accent rounded-full animate-spin">
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i data-lucide="activity" class="w-16 h-16 text-brand-accent animate-pulse"></i>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <span class="text-3xl font-black text-white">95.3%</span>
+                            <p class="text-xs uppercase tracking-[0.3em] text-slate-500 font-black">Accuracy Verified
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-cyan/20 blur-3xl -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="problem" class="py-32 bg-brand-bg border-y border-white/5 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-20 gap-8" data-aos="fade-up">
+                <div>
+                    <span class="text-brand-accent font-black tracking-[0.2em] text-xs uppercase mb-4 block">The
+                        Context</span>
+                    <h2 class="text-4xl lg:text-6xl font-black text-white tracking-tighter">Problem Statement</h2>
+                </div>
+                <div class="flex gap-12">
+                    <div class="text-center">
+                        <span class="text-4xl lg:text-5xl font-black text-white block mb-1">4.9B+</span>
+                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Active
+                            Users</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-4xl lg:text-5xl font-black text-brand-accent block mb-1">500M+</span>
+                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Daily Posts</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="cyber-card group" data-aos="fade-up" data-aos-delay="0">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-brand-pink/10 flex items-center justify-center mb-6 group-hover:bg-brand-pink transition-colors">
+                        <i data-lucide="alert-triangle"
+                            class="text-brand-pink group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Reputation Crisis</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Negative viral posts can destroy a brand's
+                        decade-long reputation in just a few hours if left unaddressed.</p>
+                </div>
+                <div class="cyber-card group" data-aos="fade-up" data-aos-delay="100">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-brand-cyan/10 flex items-center justify-center mb-6 group-hover:bg-brand-cyan transition-colors">
+                        <i data-lucide="layers" class="text-brand-cyan group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Data Overload</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Humans cannot manually read millions of daily
+                        mentions. Automation is the only path to comprehensive monitoring.</p>
+                </div>
+                <div class="cyber-card group" data-aos="fade-up" data-aos-delay="200">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-brand-orange/10 flex items-center justify-center mb-6 group-hover:bg-brand-orange transition-colors">
+                        <i data-lucide="clock" class="text-brand-orange group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Slow Response</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Traditional methods take days to analyze feedback.
+                        Brands need real-time triggers to respond effectively.</p>
+                </div>
+                <div class="cyber-card group" data-aos="fade-up" data-aos-delay="300">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-brand-purple/10 flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors">
+                        <i data-lucide="eye-off" class="text-brand-purple group-hover:text-white transition-colors"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Competitor Blindness</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Without AI, brands miss critical shifts in
+                        customer preference towards competitors' products and campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Goals -->
+    <section id="goals" class="py-32 bg-brand-bg relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-center text-4xl lg:text-5xl font-black text-white mb-20" data-aos="fade-up">Strategic Goals
+            </h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="cyber-card" data-aos="fade-up">
+                    <h3 class="text-2xl font-bold text-white mb-8 border-b border-white/5 pb-4 text-brand-cyan">What It
+                        Does</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="text-brand-green w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Real-time ingestion of social data streams</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="text-brand-green w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Human-like contextual understanding</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="text-brand-green w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Automatic categorization of intent</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="text-brand-green w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Instant threshold-based alerting</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="cyber-card" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-white mb-8 border-b border-white/5 pb-4 text-brand-pink">What It
+                        Does NOT</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="text-brand-pink w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Personal direct message monitoring</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="text-brand-pink w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Identity hacking or credential theft</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="text-brand-pink w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Autonomous post replying (AI agent)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="text-brand-pink w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Manipulating social engagement metrics</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="cyber-card" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold text-white mb-8 border-b border-white/5 pb-4 text-brand-purple">
+                        Expected Outcomes</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 text-slate-400">
+                            <i data-lucide="target" class="text-brand-purple w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">90%+ Sentiment Accuracy achieved</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-400">
+                            <i data-lucide="target" class="text-brand-purple w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Reduced response time by 85%</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-400">
+                            <i data-lucide="target" class="text-brand-purple w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Centralized dashboard for all platforms</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-400">
+                            <i data-lucide="target" class="text-brand-purple w-5 h-5 flex-shrink-0 mt-1"></i>
+                            <span class="text-sm">Automated weekly sentiment reporting</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Sources -->
+    <section id="data" class="py-32 bg-brand-bg relative border-t border-white/5 overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20" data-aos="fade-up">Global Data Inlets</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Twitter -->
+                <div class="cyber-card border-brand-cyan/20 px-8 py-10" data-aos="fade-up">
+                    <i data-lucide="twitter" class="text-brand-cyan w-12 h-12 mb-8"></i>
+                    <h4 class="text-2xl font-bold text-white mb-2">Twitter / X</h4>
+                    <p class="text-brand-cyan text-[10px] font-black uppercase tracking-widest mb-6 italic">API: v2
+                        Enterprise</p>
+                    <div class="flex justify-between border-y border-white/5 py-4 mb-6">
+                        <div class="text-center">
+                            <span class="text-white font-black block">500M+</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">Tweets/Day</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-white font-black block">450M</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">MAU</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Primary source for breaking news, rapid public
+                        sentiment, and real-time PR monitoring.</p>
+                </div>
+                <!-- Instagram -->
+                <div class="cyber-card border-brand-pink/20 px-8 py-10" data-aos="fade-up" data-aos-delay="100">
+                    <i data-lucide="instagram" class="text-brand-pink w-12 h-12 mb-8"></i>
+                    <h4 class="text-2xl font-bold text-white mb-2">Instagram</h4>
+                    <p class="text-brand-pink text-[10px] font-black uppercase tracking-widest mb-6 italic">API: Graph
+                        API</p>
+                    <div class="flex justify-between border-y border-white/5 py-4 mb-6">
+                        <div class="text-center">
+                            <span class="text-white font-black block">2B+</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">MAU</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-white font-black block">60k+</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">Tps</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Visual-first platform, critical for analyze
+                        product trends and lifestyle-based brand sentiment.</p>
+                </div>
+                <!-- Facebook -->
+                <div class="cyber-card border-brand-accent/20 px-8 py-10" data-aos="fade-up" data-aos-delay="200">
+                    <i data-lucide="facebook" class="text-brand-accent w-12 h-12 mb-8"></i>
+                    <h4 class="text-2xl font-bold text-white mb-2">Facebook</h4>
+                    <p class="text-brand-accent text-[10px] font-black uppercase tracking-widest mb-6 italic">API:
+                        Facebook Ads SDK</p>
+                    <div class="flex justify-between border-y border-white/5 py-4 mb-6">
+                        <div class="text-center">
+                            <span class="text-white font-black block">3B+</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">Users</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-white font-black block">Low</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">Latency</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Largest demographics group, essential for
+                        mass-market product feedback and community mood.</p>
+                </div>
+                <!-- LinkedIn -->
+                <div class="cyber-card border-brand-purple/20 px-8 py-10" data-aos="fade-up" data-aos-delay="300">
+                    <i data-lucide="linkedin" class="text-brand-purple w-12 h-12 mb-8"></i>
+                    <h4 class="text-2xl font-bold text-white mb-2">LinkedIn</h4>
+                    <p class="text-brand-purple text-[10px] font-black uppercase tracking-widest mb-6 italic">API:
+                        Marketing API</p>
+                    <div class="flex justify-between border-y border-white/5 py-4 mb-6">
+                        <div class="text-center">
+                            <span class="text-white font-black block">900M</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">Users</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-white font-black block">B2B</span>
+                            <span class="text-[8px] text-slate-500 uppercase font-black">Focus</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">Professional network, key for corporate
+                        reputation, employer branding, and B2B sentiment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Collection Methods -->
+    <section class="py-32 bg-brand-bg relative overflow-hidden text-white border-b border-white/5">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-center mb-24" data-aos="fade-up">Collection Strategies</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="cyber-card h-full flex flex-col" data-aos="fade-right">
+                    <div class="flex justify-between items-center mb-8">
+                        <h4 class="text-2xl font-black italic">Official APIs</h4>
+                        <span
+                            class="px-2 py-1 bg-brand-green/10 text-brand-green text-[10px] font-bold rounded uppercase">Secure</span>
+                    </div>
+                    <ol class="space-y-6 flex-1 text-slate-400 mb-8">
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">1</span>
+                            <p class="text-sm">Developer account registration and verification</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">2</span>
+                            <p class="text-sm">OAuth 2.0 authentication and bearer token generation</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">3</span>
+                            <p class="text-sm">Endpoint configuration (Filtered streams/Search)</p>
+                        </li>
+                    </ol>
+                    <div class="pt-6 border-t border-white/5 flex gap-2">
+                        <span
+                            class="px-3 py-1 bg-brand-green/10 text-brand-green text-[9px] font-black rounded-full uppercase">Reliable</span>
+                        <span
+                            class="px-3 py-1 bg-brand-orange/10 text-brand-orange text-[9px] font-black rounded-full uppercase">Rate
+                            Limited</span>
+                    </div>
+                </div>
+                <div class="cyber-card h-full flex flex-col" data-aos="fade-up">
+                    <div class="flex justify-between items-center mb-8">
+                        <h4 class="text-2xl font-black italic">Web Scraping</h4>
+                        <span
+                            class="px-2 py-1 bg-brand-purple/10 text-brand-purple text-[10px] font-bold rounded uppercase">Custom</span>
+                    </div>
+                    <ol class="space-y-6 flex-1 text-slate-400 mb-8">
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">1</span>
+                            <p class="text-sm">Dynamic page rendering via Selenium/Playwright</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">2</span>
+                            <p class="text-sm">HTML parsing and DOM element extraction</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">3</span>
+                            <p class="text-sm">Proxy rotation and header spoofing to avoid blocks</p>
+                        </li>
+                    </ol>
+                    <div class="pt-6 border-t border-white/5 flex gap-2">
+                        <span
+                            class="px-3 py-1 bg-brand-cyan/10 text-brand-cyan text-[9px] font-black rounded-full uppercase">No
+                            Cost</span>
+                        <span
+                            class="px-3 py-1 bg-brand-pink/10 text-brand-pink text-[9px] font-black rounded-full uppercase">Fragile</span>
+                    </div>
+                </div>
+                <div class="cyber-card h-full flex flex-col" data-aos="fade-left">
+                    <div class="flex justify-between items-center mb-8">
+                        <h4 class="text-2xl font-black italic">Real-Time Streaming</h4>
+                        <span
+                            class="px-2 py-1 bg-brand-cyan/10 text-brand-cyan text-[10px] font-bold rounded uppercase">Instant</span>
+                    </div>
+                    <ol class="space-y-6 flex-1 text-slate-400 mb-8">
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">1</span>
+                            <p class="text-sm">Continuous WebSocket/HTTP chunked connection</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">2</span>
+                            <p class="text-sm">Dynamic keyword matching on incoming JSON packets</p>
+                        </li>
+                        <li class="flex gap-4">
+                            <span
+                                class="w-6 h-6 rounded-full bg-brand-accent text-white flex items-center justify-center text-xs font-black">3</span>
+                            <p class="text-sm">Asynchronous queueing for rapid processing</p>
+                        </li>
+                    </ol>
+                    <div class="pt-6 border-t border-white/5 flex gap-2">
+                        <span
+                            class="px-3 py-1 bg-brand-orange/10 text-brand-orange text-[9px] font-black rounded-full uppercase">Low
+                            Latency</span>
+                        <span
+                            class="px-3 py-1 bg-brand-purple/10 text-brand-purple text-[9px] font-black rounded-full uppercase">High
+                            Vol.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools & Tech Grid (12 Cards) -->
+    <section id="tech" class="py-32 bg-brand-bg relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20 text-center uppercase tracking-tighter"
+                data-aos="fade-up">Technology Arsenal</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6">
+                <!-- Stack Items -->
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in">
+                    <span
+                        class="text-[8px] font-black text-brand-cyan uppercase tracking-widest block mb-4">Core/Language</span>
+                    <h5 class="text-white font-black text-lg">Python</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">The backbone for ML & NLP pipeline.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="50">
+                    <span
+                        class="text-[8px] font-black text-brand-pink uppercase tracking-widest block mb-4">Frontend</span>
+                    <h5 class="text-white font-black text-lg">React.js</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Dynamic dashboard and UI state.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="100">
+                    <span
+                        class="text-[8px] font-black text-brand-accent uppercase tracking-widest block mb-4">Backend</span>
+                    <h5 class="text-white font-black text-lg">Node.js</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">API gateway and socket handling.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="150">
+                    <span class="text-[8px] font-black text-brand-green uppercase tracking-widest block mb-4">Database
+                        (NoSQL)</span>
+                    <h5 class="text-white font-black text-lg">MongoDB</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Flexible storage for raw social data.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="200">
+                    <span class="text-[8px] font-black text-brand-orange uppercase tracking-widest block mb-4">Database
+                        (SQL)</span>
+                    <h5 class="text-white font-black text-lg">PostgreSQL</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Structured results and reporting tables.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="250">
+                    <span class="text-[8px] font-black text-brand-purple uppercase tracking-widest block mb-4">AI
+                        Library</span>
+                    <h5 class="text-white font-black text-lg">HuggingFace</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Source for pre-trained BERT models.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="300">
+                    <span class="text-[8px] font-black text-brand-cyan uppercase tracking-widest block mb-4">ML
+                        Framework</span>
+                    <h5 class="text-white font-black text-lg">scikit-learn</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Tools for evaluation and classical ML.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="350">
+                    <span class="text-[8px] font-black text-brand-pink uppercase tracking-widest block mb-4">Social
+                        Library</span>
+                    <h5 class="text-white font-black text-lg">Tweepy</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Unified interface for Twitter API v2.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="400">
+                    <span
+                        class="text-[8px] font-black text-brand-accent uppercase tracking-widest block mb-4">Extraction</span>
+                    <h5 class="text-white font-black text-lg">BeautifulSoup</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Parsing complex web DOM structures.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="450">
+                    <span class="text-[8px] font-black text-brand-green uppercase tracking-widest block mb-4">NLP
+                        Core</span>
+                    <h5 class="text-white font-black text-lg">NLTK/spaCy</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Preprocessing and tokenization engine.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="500">
+                    <span
+                        class="text-[8px] font-black text-brand-orange uppercase tracking-widest block mb-4">Dataviz</span>
+                    <h5 class="text-white font-black text-lg">Chart.js</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">Interactive presentation of results.</p>
+                </div>
+                <div class="cyber-card hover:bg-white/5" data-aos="zoom-in" data-aos-delay="550">
+                    <span
+                        class="text-[8px] font-black text-brand-purple uppercase tracking-widest block mb-4">Caching</span>
+                    <h5 class="text-white font-black text-lg">Redis</h5>
+                    <p class="text-[10px] text-slate-500 mt-2">High-speed buffering for live alerts.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NLP Preprocessing Pipeline -->
+    <section id="pipeline" class="py-32 bg-brand-bg relative overflow-hidden border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20 text-center" data-aos="fade-up">Preprocessing
+                Pipeline</h2>
+            <div class="relative">
+                <!-- Connector Line -->
+                <div
+                    class="hidden lg:block absolute top-[120px] left-0 w-full h-0.5 bg-gradient-to-r from-brand-accent via-brand-pink to-brand-cyan opacity-20 z-0">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center group" data-aos="fade-up">
+                        <div
+                            class="w-16 h-16 rounded-full bg-brand-bg border-4 border-brand-accent flex items-center justify-center text-xl font-black text-white mb-6 group-hover:scale-110 transition-transform">
+                            1</div>
+                        <h5 class="text-sm font-black text-white mb-4 uppercase tracking-widest">Raw Input</h5>
+                        <div
+                            class="cyber-card p-4 w-full bg-white/5 text-[9px] font-mono leading-relaxed text-slate-500 italic">
+                            "I LOVE the new update! #SentTrack is so cool!!! 🚀 check it out at https://bit.ly/3"
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center group" data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="w-16 h-16 rounded-full bg-brand-bg border-4 border-brand-pink flex items-center justify-center text-xl font-black text-white mb-6 group-hover:scale-110 transition-transform">
+                            2</div>
+                        <h5 class="text-sm font-black text-white mb-4 uppercase tracking-widest">Clean Text</h5>
+                        <div
+                            class="cyber-card p-4 w-full bg-white/5 text-[9px] font-mono leading-relaxed text-slate-500">
+                            "I LOVE the new update! SentTrack is so cool!!! check it out"
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center group" data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="w-16 h-16 rounded-full bg-brand-bg border-4 border-brand-purple flex items-center justify-center text-xl font-black text-white mb-6 group-hover:scale-110 transition-transform">
+                            3</div>
+                        <h5 class="text-sm font-black text-white mb-4 uppercase tracking-widest">Lowercase</h5>
+                        <div
+                            class="cyber-card p-4 w-full bg-white/5 text-[9px] font-mono leading-relaxed text-slate-500 lowercase">
+                            "i love the new update senttrack is so cool check it out"
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex flex-col items-center group" data-aos="fade-up" data-aos-delay="300">
+                        <div
+                            class="w-16 h-16 rounded-full bg-brand-bg border-4 border-brand-cyan flex items-center justify-center text-xl font-black text-white mb-6 group-hover:scale-110 transition-transform">
+                            4</div>
+                        <h5 class="text-sm font-black text-white mb-4 uppercase tracking-widest">Tokenize</h5>
+                        <div
+                            class="cyber-card p-4 w-full bg-white/5 text-[9px] font-mono leading-relaxed text-slate-500">
+                            ['i', 'love', 'the', 'new', 'update', 'senttrack', 'is', 'so', 'cool']
+                        </div>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="flex flex-col items-center group" data-aos="fade-up" data-aos-delay="400">
+                        <div
+                            class="w-16 h-16 rounded-full bg-brand-bg border-4 border-brand-orange flex items-center justify-center text-xl font-black text-white mb-6 group-hover:scale-110 transition-transform">
+                            5</div>
+                        <h5 class="text-sm font-black text-white mb-4 uppercase tracking-widest">Stopwords</h5>
+                        <div
+                            class="cyber-card p-4 w-full bg-white/5 text-[9px] font-mono leading-relaxed text-slate-500">
+                            ['love', 'new', 'update', 'senttrack', 'cool']
+                        </div>
+                    </div>
+                    <!-- Step 6 -->
+                    <div class="flex flex-col items-center group" data-aos="fade-up" data-aos-delay="500">
+                        <div
+                            class="w-16 h-16 rounded-full bg-brand-bg border-4 border-brand-green flex items-center justify-center text-xl font-black text-white mb-6 group-hover:scale-110 transition-transform">
+                            6</div>
+                        <h5 class="text-sm font-black text-white mb-4 uppercase tracking-widest">Lemmatize</h5>
+                        <div
+                            class="cyber-card p-4 w-full bg-white/5 text-[9px] font-mono leading-relaxed text-brand-green font-bold">
+                            ['love', 'new', 'update', 'senttrack', 'cool']
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Extraction -->
+    <section class="py-32 bg-brand-bg border-y border-white/5">
+        <div class="container mx-auto px-4">
+            <h2 class="text-center text-4xl lg:text-5xl font-black text-white mb-20" data-aos="fade-up">Feature
+                Extraction</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- TF-IDF -->
+                <div class="cyber-card" data-aos="fade-right">
+                    <div class="bg-brand-orange/10 p-4 inline-block rounded-xl mb-6">
+                        <h4 class="text-brand-orange font-black uppercase tracking-widest italic">TF-IDF (Classic)</h4>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-black/40 rounded-2xl border border-white/5 font-mono text-center">
+                            <span class="text-brand-orange">w <sub>i,j</sub> = tf <sub>i,j</sub> × log(N / df
+                                <sub>i</sub>)</span>
+                        </div>
+                        <p
+                            class="text-sm leading-relaxed text-slate-400 font-medium italic mb-6 border-l-2 border-brand-orange pl-4">
+                            "Calculates term importance based on frequency across document vs dataset."</p>
+                        <div class="bg-white/5 p-6 rounded-2xl">
+                            <span class="text-[10px] font-black uppercase text-slate-500 block mb-3">Example
+                                Vector:</span>
+                            <div class="flex gap-2">
+                                <span class="text-brand-orange font-mono">[0.84, 0.00, 0.12, 0.95]</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 pt-4">
+                            <i data-lucide="target" class="w-4 h-4 text-brand-orange"></i>
+                            <span class="text-xs font-bold text-white uppercase">Use Case: Naive Bayes, Linear
+                                Models</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Word Embeddings -->
+                <div class="cyber-card border-brand-cyan/20" data-aos="fade-left">
+                    <div class="bg-brand-cyan/10 p-4 inline-block rounded-xl mb-6">
+                        <h4 class="text-brand-cyan font-black uppercase tracking-widest italic">Embeddings (Modern)</h4>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="p-6 bg-black/40 rounded-2xl border border-white/5 flex justify-center gap-4">
+                            <div class="w-12 h-12 bg-brand-cyan/20 rounded-lg animate-pulse"></div>
+                            <div class="w-12 h-12 bg-brand-purple/20 rounded-lg animate-pulse delay-75"></div>
+                            <div class="w-12 h-12 bg-brand-pink/20 rounded-lg animate-pulse delay-150"></div>
+                        </div>
+                        <p
+                            class="text-sm leading-relaxed text-slate-400 font-medium italic mb-6 border-l-2 border-brand-cyan pl-4">
+                            "Captures semantic relationship where 'King - Man + Woman = Queen'."</p>
+                        <div class="bg-white/5 p-6 rounded-2xl">
+                            <span class="text-[10px] font-black uppercase text-slate-500 block mb-3">BERT Embedding
+                                (768d):</span>
+                            <div
+                                class="h-2 w-full bg-gradient-to-r from-brand-cyan via-brand-purple to-brand-pink rounded-full opacity-50">
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 pt-4">
+                            <i data-lucide="zap" class="w-4 h-4 text-brand-cyan"></i>
+                            <span class="text-xs font-bold text-white uppercase">Use Case: Deep Learning /
+                                Transformers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ML Models Comparison -->
+    <section class="py-32 bg-brand-bg relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20 text-center uppercase" data-aos="fade-up">
+                Benchmarking Models</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Naive Bayes -->
+                <div class="cyber-card group" data-aos="fade-up">
+                    <div class="flex justify-between items-start mb-6">
+                        <h5 class="text-xl font-bold">Naive Bayes</h5>
+                        <span
+                            class="px-2 py-1 bg-brand-orange/10 text-brand-orange text-[10px] font-black rounded-md">82%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 italic mb-8">Fast, lightweight, uses conditional probability for
+                        classification.</p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[9px] uppercase font-black text-slate-600">
+                            <span>Processing Speed</span>
+                            <span class="text-brand-green">Ultra High</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand-green" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- SVM -->
+                <div class="cyber-card group" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex justify-between items-start mb-6">
+                        <h5 class="text-xl font-bold">SVM</h5>
+                        <span
+                            class="px-2 py-1 bg-brand-orange/10 text-brand-orange text-[10px] font-black rounded-md">87%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 italic mb-8">Effective for high-dimensional text using hyperplanes.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[9px] uppercase font-black text-slate-600">
+                            <span>Processing Speed</span>
+                            <span class="text-brand-cyan">High</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand-cyan" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- LSTM -->
+                <div class="cyber-card group" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex justify-between items-start mb-6">
+                        <h5 class="text-xl font-bold">LSTM (RNN)</h5>
+                        <span
+                            class="px-2 py-1 bg-brand-green/10 text-brand-green text-[10px] font-black rounded-md">91%</span>
+                    </div>
+                    <p class="text-xs text-slate-500 italic mb-8">Understands word sequences and long-term dependencies.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[9px] uppercase font-black text-slate-600">
+                            <span>Processing Speed</span>
+                            <span class="text-brand-purple">Medium</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand-purple" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- BERT -->
+                <div class="cyber-card border-brand-accent/50 group bg-brand-accent/5" data-aos="fade-up"
+                    data-aos-delay="300">
+                    <div class="flex justify-between items-start mb-6">
+                        <h5 class="text-xl font-black text-white">BERT</h5>
+                        <span
+                            class="px-2 py-1 bg-brand-green/20 text-brand-green text-[10px] font-black rounded-md animate-pulse">95%</span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-bold italic mb-8">Pre-trained on entire internet text for
+                        context mastery.</p>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-[9px] uppercase font-black text-slate-600">
+                            <span>Processing Speed</span>
+                            <span class="text-brand-pink">Low</span>
+                        </div>
+                        <div class="h-1 bg-white/5 rounded-full overflow-hidden">
+                            <div class="h-full bg-brand-pink" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BERT Deep Dive -->
+    <section class="py-32 bg-brand-bg relative overflow-hidden border-y border-white/5">
+        <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <span
+                    class="px-4 py-1.5 rounded-full bg-brand-accent text-white text-[10px] font-black uppercase mb-6 inline-block">THE
+                    KING OF NLP</span>
+                <h2 class="text-4xl lg:text-7xl font-black text-white mb-8">What is BERT?</h2>
+                <div class="space-y-6 pr-4">
+                    <div class="flex gap-4">
+                        <i data-lucide="layers" class="text-brand-cyan w-6 h-6 flex-shrink-0"></i>
+                        <div>
+                            <h6 class="text-white font-bold mb-1">Transformers Architecture</h6>
+                            <p class="text-sm text-slate-500">Self-attention mechanism that weighs importance of every
+                                word simultaneously.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <i data-lucide="columns" class="text-brand-pink w-6 h-6 flex-shrink-0"></i>
+                        <div>
+                            <h6 class="text-white font-bold mb-1">Bidirectional Context</h6>
+                            <p class="text-sm text-slate-500">Reads text both Left-to-Right and Right-to-Left for deeper
+                                semantic understanding.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <i data-lucide="settings-2" class="text-brand-purple w-6 h-6 flex-shrink-0"></i>
+                        <div>
+                            <h6 class="text-white font-bold mb-1">Fine-Tuning Capability</h6>
+                            <p class="text-sm text-slate-500">Takes a pre-trained "base brain" and adapts it to our
+                                specific sentiment data.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="fade-left" class="space-y-8">
+                <div class="cyber-card border-brand-green/20">
+                    <h5 class="text-xs font-black uppercase text-slate-500 mb-6 tracking-widest">Training Progress
+                        Visualization</h5>
+                    <div class="h-[250px] w-full">
+                        <canvas id="bertChart"></canvas>
+                    </div>
+                </div>
+                <!-- Fine tuning steps -->
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4 border border-white/5">
+                        <span class="text-brand-accent font-black">01</span>
+                        <div class="text-xs font-bold text-white uppercase tracking-widest">Data Tokenization</div>
+                        <i data-lucide="chevron-right" class="text-slate-700 ml-auto"></i>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4 border border-white/5 ml-4">
+                        <span class="text-brand-pink font-black">02</span>
+                        <div class="text-xs font-bold text-white uppercase tracking-widest">Model Instantiation</div>
+                        <i data-lucide="chevron-right" class="text-slate-700 ml-auto"></i>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4 border border-white/5 ml-8">
+                        <span class="text-brand-purple font-black">03</span>
+                        <div class="text-xs font-bold text-white uppercase tracking-widest">Gradient Descent</div>
+                        <i data-lucide="chevron-right" class="text-slate-700 ml-auto"></i>
+                    </div>
+                    <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4 border border-white/5 ml-12">
+                        <span class="text-brand-cyan font-black">04</span>
+                        <div class="text-xs font-bold text-white uppercase tracking-widest">Weight Optimization</div>
+                        <i data-lucide="chevron-right" class="text-slate-700 ml-auto"></i>
+                    </div>
+                    <div
+                        class="flex items-center gap-4 bg-brand-green/10 rounded-xl p-4 border border-brand-green/20 ml-16">
+                        <span class="text-brand-green font-black">05</span>
+                        <div class="text-xs font-bold text-white uppercase tracking-widest">Final Inference</div>
+                        <i data-lucide="check" class="text-brand-green ml-auto"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Architecture -->
+    <section id="architecture" class="py-32 bg-brand-bg relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20 text-center uppercase tracking-tighter"
+                data-aos="fade-up">System Architecture</h2>
+            <div class="space-y-4 max-w-5xl mx-auto">
+                <!-- Layer 1 -->
+                <div class="flex flex-col md:flex-row gap-4 items-center" data-aos="fade-right">
+                    <div class="w-full md:w-1/4 cyber-card py-4 text-center border-brand-cyan/30">
+                        <span class="text-[10px] font-black text-brand-cyan uppercase tracking-widest">Inlets</span>
+                    </div>
+                    <div class="hidden md:block w-8 h-0.5 bg-brand-cyan/20"></div>
+                    <div class="flex-1 cyber-card bg-brand-cyan/5 border-brand-cyan/20">
+                        <div class="flex justify-between items-center">
+                            <h6 class="text-white font-bold">Data Ingestion Layer</h6>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">Tweepy</span>
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">Requests</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-2">Connects to Social APIs and parses incoming raw JSON
+                            streams.</p>
+                    </div>
+                </div>
+                <!-- Layer 2 -->
+                <div class="flex flex-col md:flex-row gap-4 items-center" data-aos="fade-right" data-aos-delay="100">
+                    <div class="w-full md:w-1/4 cyber-card py-4 text-center border-brand-pink/30">
+                        <span class="text-[10px] font-black text-brand-pink uppercase tracking-widest">Logic</span>
+                    </div>
+                    <div class="hidden md:block w-8 h-0.5 bg-brand-pink/20"></div>
+                    <div class="flex-1 cyber-card bg-brand-pink/5 border-brand-pink/20">
+                        <div class="flex justify-between items-center">
+                            <h6 class="text-white font-bold">Processing Pipeline</h6>
+                            <div class="flex gap-2">
+                                <span class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">BERT
+                                    Model</span>
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">NLTK</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-2">NLP cleaning, Tokenization, and Sentiment Inference
+                            engine.</p>
+                    </div>
+                </div>
+                <!-- Layer 3 -->
+                <div class="flex flex-col md:flex-row gap-4 items-center" data-aos="fade-right" data-aos-delay="200">
+                    <div class="w-full md:w-1/4 cyber-card py-4 text-center border-brand-purple/30">
+                        <span class="text-[10px] font-black text-brand-purple uppercase tracking-widest">Storage</span>
+                    </div>
+                    <div class="hidden md:block w-8 h-0.5 bg-brand-purple/20"></div>
+                    <div class="flex-1 cyber-card bg-brand-purple/5 border-brand-purple/20">
+                        <div class="flex justify-between items-center">
+                            <h6 class="text-white font-bold">Storage Layer</h6>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">MongoDB</span>
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">PostgreSQL</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-2">Durable storage for raw data and high-speed retrieval
+                            of results.</p>
+                    </div>
+                </div>
+                <!-- Layer 4 -->
+                <div class="flex flex-col md:flex-row gap-4 items-center" data-aos="fade-right" data-aos-delay="300">
+                    <div class="w-full md:w-1/4 cyber-card py-4 text-center border-brand-orange/30">
+                        <span class="text-[10px] font-black text-brand-orange uppercase tracking-widest">API</span>
+                    </div>
+                    <div class="hidden md:block w-8 h-0.5 bg-brand-orange/20"></div>
+                    <div class="flex-1 cyber-card bg-brand-orange/5 border-brand-orange/20">
+                        <div class="flex justify-between items-center">
+                            <h6 class="text-white font-bold">API Gateway</h6>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">FastAPI</span>
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">JWT</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-2">RESTful endpoints for frontend and external system
+                            integration.</p>
+                    </div>
+                </div>
+                <!-- Layer 5 -->
+                <div class="flex flex-col md:flex-row gap-4 items-center" data-aos="fade-right" data-aos-delay="400">
+                    <div class="w-full md:w-1/4 cyber-card py-4 text-center border-brand-accent/30">
+                        <span class="text-[10px] font-black text-brand-accent uppercase tracking-widest">View</span>
+                    </div>
+                    <div class="hidden md:block w-8 h-0.5 bg-brand-accent/20"></div>
+                    <div class="flex-1 cyber-card bg-brand-accent/5 border-brand-accent/20">
+                        <div class="flex justify-between items-center">
+                            <h6 class="text-white font-bold">Presentation Layer</h6>
+                            <div class="flex gap-2">
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">React</span>
+                                <span
+                                    class="px-2 py-0.5 bg-white/5 rounded text-[8px] text-slate-400 font-bold">Tailwind</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-slate-500 mt-2">Interactive UX with real-time state updates and
+                            visualization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Database Design -->
+    <section id="databases" class="py-32 bg-brand-bg border-y border-white/5 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20" data-aos="fade-up">Database Architectures</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- MongoDB -->
+                <div class="cyber-card" data-aos="fade-right">
+                    <div class="flex gap-3 items-center mb-8">
+                        <div class="w-10 h-10 bg-brand-green/10 rounded flex items-center justify-center">
+                            <i data-lucide="database" class="text-brand-green"></i>
+                        </div>
+                        <h4 class="text-2xl font-black">MongoDB (NoSQL)</h4>
+                    </div>
+                    <pre
+                        class="bg-black/50 p-6 rounded-2xl border border-white/5 font-mono text-[10px] text-brand-green overflow-hidden leading-relaxed">
+{
+  "_id": "64f1e5...",
+  "source": "twitter",
+  "raw_text": "Customer service was top tier!",
+  "user_id": "8812921",
+  "metadata": {
+    "likes": 42,
+    "rts": 12
+  },
+  "timestamp": "2026-02-19T..."
+}</pre>
+                </div>
+                <!-- PostgreSQL -->
+                <div class="cyber-card" data-aos="fade-left">
+                    <div class="flex gap-3 items-center mb-8">
+                        <div class="w-10 h-10 bg-brand-cyan/10 rounded flex items-center justify-center">
+                            <i data-lucide="table" class="text-brand-cyan"></i>
+                        </div>
+                        <h4 class="text-2xl font-black">PostgreSQL (SQL)</h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-[10px] border-collapse">
+                            <thead>
+                                <tr class="text-slate-500 uppercase font-black border-b border-white/10">
+                                    <th class="py-3 px-2">ID</th>
+                                    <th class="py-3 px-2">Text_Snippet</th>
+                                    <th class="py-3 px-2">Verdict</th>
+                                    <th class="py-3 px-2">Conf</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr class="border-b border-white/5">
+                                    <td class="py-3 px-2">122</td>
+                                    <td class="py-3 px-2">"Wait was too long..."</td>
+                                    <td class="py-3 px-2 text-brand-pink font-bold">NEG</td>
+                                    <td class="py-3 px-2">0.98</td>
+                                </tr>
+                                <tr class="border-b border-white/5">
+                                    <td class="py-3 px-2">123</td>
+                                    <td class="py-3 px-2">"Great app features!"</td>
+                                    <td class="py-3 px-2 text-brand-green font-bold">POS</td>
+                                    <td class="py-3 px-2">0.95</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-2">124</td>
+                                    <td class="py-3 px-2">"Is the app down?"</td>
+                                    <td class="py-3 px-2 text-brand-orange font-bold">NEU</td>
+                                    <td class="py-3 px-2">0.72</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section id="dashboard" class="py-32 bg-brand-bg relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-7xl font-black text-white mb-20 text-center" data-aos="zoom-in">Live Dashboard
+                API</h2>
+            <div class="glass border-white/5 rounded-[40px] p-8 lg:p-12 shadow-2xl relative">
+                <!-- Dashboard internal grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Left stats -->
+                    <div class="lg:col-span-3 space-y-6">
+                        <div class="cyber-card border-brand-green/30 bg-brand-green/5 p-4">
+                            <span class="text-[9px] font-black text-brand-green uppercase block mb-1">Total
+                                Mentions</span>
+                            <h6 class="text-3xl font-black">42,891</h6>
+                        </div>
+                        <div class="cyber-card border-brand-accent/30 bg-brand-accent/5 p-4">
+                            <span class="text-[9px] font-black text-brand-accent uppercase block mb-1">Avg Score</span>
+                            <h6 class="text-3xl font-black">0.86</h6>
+                        </div>
+                        <div class="cyber-card border-brand-pink/30 bg-brand-pink/5 p-4">
+                            <span class="text-[9px] font-black text-brand-pink uppercase block mb-1">Alerts Today</span>
+                            <h6 class="text-3xl font-black text-brand-pink">24</h6>
+                        </div>
+                    </div>
+                    <!-- Main charts -->
+                    <div class="lg:col-span-6 space-y-8">
+                        <div class="cyber-card h-[400px]">
+                            <h6 class="text-xs font-black uppercase text-slate-500 mb-4">Sentiment Distribution</h6>
+                            <canvas id="dashboardBarChart"></canvas>
+                        </div>
+                    </div>
+                    <!-- Right donut -->
+                    <div class="lg:col-span-3 space-y-8">
+                        <div class="cyber-card aspect-square flex flex-col items-center justify-center">
+                            <h6 class="text-xs font-black uppercase text-slate-500 mb-8">Mood Overview</h6>
+                            <div class="w-full relative">
+                                <canvas id="dashboardDonutChart"></canvas>
+                                <div class="absolute inset-0 flex items-center justify-center flex-col">
+                                    <span class="text-2xl font-black text-white">68%</span>
+                                    <span class="text-[8px] font-black text-brand-green uppercase">Positive</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alert & Reporting System -->
+    <section id="alerts" class="py-32 bg-brand-bg relative overflow-hidden border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20 text-center uppercase" data-aos="fade-up">Alert
+                & Reporting Flow</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Alert Flow -->
+                <div class="cyber-card" data-aos="fade-right">
+                    <h5 class="text-xs font-black uppercase text-slate-500 mb-10 tracking-[0.3em]">The 5-Step Alert
+                        Cascade</h5>
+                    <div class="space-y-8 relative">
+                        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-brand-pink/20 z-0"></div>
+                        <div class="relative z-10 flex gap-6 items-center">
+                            <div
+                                class="w-8 h-8 rounded-full bg-brand-bg border-4 border-brand-pink flex items-center justify-center text-[10px] font-black text-white">
+                                1</div>
+                            <span class="text-sm font-bold text-slate-300">Sentiment threshold set (e.g. < 20%
+                                    Pos)</span>
+                        </div>
+                        <div class="relative z-10 flex gap-6 items-center translate-x-2">
+                            <div
+                                class="w-8 h-8 rounded-full bg-brand-bg border-4 border-brand-pink flex items-center justify-center text-[10px] font-black text-white">
+                                2</div>
+                            <span class="text-sm font-bold text-slate-300">Continuous stream monitoring for
+                                breaches</span>
+                        </div>
+                        <div class="relative z-10 flex gap-6 items-center translate-x-4">
+                            <div
+                                class="w-8 h-8 rounded-full bg-brand-bg border-4 border-brand-pink flex items-center justify-center text-[10px] font-black text-white">
+                                3</div>
+                            <span class="text-sm font-bold text-slate-300">Automatic breach detection from model
+                                inference</span>
+                        </div>
+                        <div class="relative z-10 flex gap-6 items-center translate-x-6">
+                            <div
+                                class="w-8 h-8 rounded-full bg-brand-bg border-4 border-brand-pink flex items-center justify-center text-[10px] font-black text-white">
+                                4</div>
+                            <span class="text-sm font-bold text-white uppercase italic">CRITICAL ALERT DISPATCHED TO
+                                Slack/SMS</span>
+                        </div>
+                        <div class="relative z-10 flex gap-6 items-center translate-x-8">
+                            <div
+                                class="w-8 h-8 rounded-full bg-brand-bg border-4 border-brand-green flex items-center justify-center text-[10px] font-black text-white">
+                                5</div>
+                            <span class="text-sm font-bold text-slate-300">Ticket resolution and incident logging</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Report Types -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" data-aos="fade-left">
+                    <div class="cyber-card group">
+                        <span
+                            class="px-2 py-0.5 bg-brand-cyan/10 text-brand-cyan text-[8px] font-black rounded uppercase mb-4 inline-block tracking-widest">Type:
+                            Daily</span>
+                        <h6 class="text-white font-black mb-2">Morning Briefing</h6>
+                        <p class="text-[10px] text-slate-500">Fast snapshot of previous 24h sentiment trends.</p>
+                    </div>
+                    <div class="cyber-card group">
+                        <span
+                            class="px-2 py-0.5 bg-brand-purple/10 text-brand-purple text-[8px] font-black rounded uppercase mb-4 inline-block tracking-widest">Type:
+                            Weekly</span>
+                        <h6 class="text-white font-black mb-2">Executive Overview</h6>
+                        <p class="text-[10px] text-slate-500">Deep dive into campaign performance and mood.</p>
+                    </div>
+                    <div class="cyber-card group border-brand-pink/30">
+                        <span
+                            class="px-2 py-0.5 bg-brand-pink/10 text-brand-pink text-[8px] font-black rounded uppercase mb-4 inline-block tracking-widest">Type:
+                            Instant</span>
+                        <h6 class="text-white font-black mb-2 text-brand-pink underline">Crisis Alert</h6>
+                        <p class="text-[10px] text-slate-500">Triggered by high-volume negative spikes.</p>
+                    </div>
+                    <div class="cyber-card group">
+                        <span
+                            class="px-2 py-0.5 bg-brand-orange/10 text-brand-orange text-[8px] font-black rounded uppercase mb-4 inline-block tracking-widest">Type:
+                            Monthly</span>
+                        <h6 class="text-white font-black mb-2">Review & Strategy</h6>
+                        <p class="text-[10px] text-slate-500">Long-term brand reputation health logging.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Evaluation Results -->
+    <section id="metrics" class="py-32 bg-brand-bg border-y border-white/5 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20 text-center" data-aos="fade-up">Scientific
+                Evaluation</h2>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                <div class="cyber-card text-center" data-aos="zoom-in">
+                    <span class="text-xs uppercase font-black text-slate-500 mb-2 block tracking-widest">Accuracy</span>
+                    <h3 class="text-5xl font-black text-brand-green">95.3%</h3>
+                    <div class="h-1 w-12 bg-brand-green mx-auto mt-4 rounded-full"></div>
+                </div>
+                <div class="cyber-card text-center" data-aos="zoom-in" data-aos-delay="100">
+                    <span
+                        class="text-xs uppercase font-black text-slate-500 mb-2 block tracking-widest">Precision</span>
+                    <h3 class="text-5xl font-black text-brand-cyan">94.1%</h3>
+                    <div class="h-1 w-12 bg-brand-cyan mx-auto mt-4 rounded-full"></div>
+                </div>
+                <div class="cyber-card text-center" data-aos="zoom-in" data-aos-delay="200">
+                    <span class="text-xs uppercase font-black text-slate-500 mb-2 block tracking-widest">Recall</span>
+                    <h3 class="text-5xl font-black text-brand-purple">93.8%</h3>
+                    <div class="h-1 w-12 bg-brand-purple mx-auto mt-4 rounded-full"></div>
+                </div>
+                <div class="cyber-card text-center" data-aos="zoom-in" data-aos-delay="300">
+                    <span class="text-xs uppercase font-black text-slate-500 mb-2 block tracking-widest">F1-Score</span>
+                    <h3 class="text-5xl font-black text-white">94.0%</h3>
+                    <div class="h-1 w-12 bg-white/20 mx-auto mt-4 rounded-full"></div>
+                </div>
+            </div>
+
+            <div class="cyber-card overflow-hidden" data-aos="fade-up">
+                <h5 class="text-sm font-black text-slate-500 uppercase mb-8">Classification Report (By Class)</h5>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="text-white font-black italic border-b border-white/10 uppercase tracking-widest">
+                                <th class="py-4 px-4">Class Label</th>
+                                <th class="py-4 px-4">Precision</th>
+                                <th class="py-4 px-4">Recall</th>
+                                <th class="py-4 px-4">F1-Score</th>
+                                <th class="py-4 px-4">Samples</th>
+                                <th class="py-4 px-4">Verdict</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-slate-400">
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-4 font-bold text-white">Positive</td>
+                                <td class="py-4 px-4">0.96</td>
+                                <td class="py-4 px-4">0.94</td>
+                                <td class="py-4 px-4">0.95</td>
+                                <td class="py-4 px-4">12,400</td>
+                                <td class="py-4 px-4 text-brand-green font-black uppercase">Dominant</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-4 font-bold text-white">Negative</td>
+                                <td class="py-4 px-4">0.93</td>
+                                <td class="py-4 px-4">0.91</td>
+                                <td class="py-4 px-4">0.92</td>
+                                <td class="py-4 px-4">4,520</td>
+                                <td class="py-4 px-4 text-brand-pink font-black uppercase">High Warn</td>
+                            </tr>
+                            <tr class="hover:bg-white/5 transition-colors">
+                                <td class="py-4 px-4 font-bold text-white">Neutral</td>
+                                <td class="py-4 px-4">0.91</td>
+                                <td class="py-4 px-4">0.95</td>
+                                <td class="py-4 px-4">0.93</td>
+                                <td class="py-4 px-4">8,100</td>
+                                <td class="py-4 px-4 text-brand-orange font-black uppercase">Stable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Challenges & Solutions -->
+    <section id="challenges" class="py-32 bg-brand-bg relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-20 text-center uppercase tracking-tighter"
+                data-aos="fade-up">Nuances & Hard Problems</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Sarcasm -->
+                <div class="cyber-card" data-aos="fade-up">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i data-lucide="corner-up-right" class="text-brand-pink"></i>
+                        <h5 class="text-xl font-black">Sarcasm Detection</h5>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 font-mono text-center">"Oh, great! My flight is 5h delayed.
+                        Just what I needed!"</p>
+                    <div class="bg-brand-pink/5 border border-brand-pink/20 p-4 rounded-xl">
+                        <span class="text-[8px] font-black text-brand-pink uppercase block mb-1">Solution</span>
+                        <p class="text-[10px] text-slate-300">Contextual embeddings (BERT) detect discrepancy between
+                            literal words and situation.</p>
+                    </div>
+                </div>
+                <!-- API Limits -->
+                <div class="cyber-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i data-lucide="shield-alert" class="text-brand-orange"></i>
+                        <h5 class="text-xl font-black">API Rate Limits</h5>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 font-mono text-center italic">HTTP 429: Too Many Requests</p>
+                    <div class="bg-brand-orange/5 border border-brand-orange/20 p-4 rounded-xl">
+                        <span class="text-[8px] font-black text-brand-orange uppercase block mb-1">Solution</span>
+                        <p class="text-[10px] text-slate-300">Implemented exponential backoff and Redis-based caching /
+                            request queuing.</p>
+                    </div>
+                </div>
+                <!-- Language Slang -->
+                <div class="cyber-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i data-lucide="languages" class="text-brand-cyan"></i>
+                        <h5 class="text-xl font-black">Language & Slang</h5>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 font-mono text-center uppercase underline tracking-widest">
+                        "Dat app is lit fr fr no cap"</p>
+                    <div class="bg-brand-cyan/5 border border-brand-cyan/20 p-4 rounded-xl">
+                        <span class="text-[8px] font-black text-brand-cyan uppercase block mb-1">Solution</span>
+                        <p class="text-[10px] text-slate-300">Training on modern social corpus to capture evolving Gen-Z
+                            and platform slang.</p>
+                    </div>
+                </div>
+                <!-- Imbalance -->
+                <div class="cyber-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i data-lucide="scale" class="text-brand-purple"></i>
+                        <h5 class="text-xl font-black">Class Imbalance</h5>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 text-center italic">90% POS vs 5% NEG in most brand datasets.
+                    </p>
+                    <div class="bg-brand-purple/5 border border-brand-purple/20 p-4 rounded-xl">
+                        <span class="text-[8px] font-black text-brand-purple uppercase block mb-1">Solution</span>
+                        <p class="text-[10px] text-slate-300">SMOTE oversampling and weighted loss functions to
+                            prioritize negative detection.</p>
+                    </div>
+                </div>
+                <!-- Performance -->
+                <div class="cyber-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i data-lucide="zap" class="text-brand-green"></i>
+                        <h5 class="text-xl font-black">Real-time Latency</h5>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 text-center">Large BERT models are slow at inference ( > 1s).
+                    </p>
+                    <div class="bg-brand-green/5 border border-brand-green/20 p-4 rounded-xl">
+                        <span class="text-[8px] font-black text-brand-green uppercase block mb-1">Solution</span>
+                        <p class="text-[10px] text-slate-300">Distillation (DistilBERT) and ONNX quantization for
+                            sub-100ms processing.</p>
+                    </div>
+                </div>
+                <!-- Emojis -->
+                <div class="cyber-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i data-lucide="smile" class="text-brand-accent"></i>
+                        <h5 class="text-xl font-black">Emoji Interpretation</h5>
+                    </div>
+                    <p class="text-xs text-slate-500 mb-6 text-center text-xl">😒 vs 😭 vs 🙃</p>
+                    <div class="bg-brand-accent/5 border border-brand-accent/20 p-4 rounded-xl">
+                        <span class="text-[8px] font-black text-brand-accent uppercase block mb-1">Solution</span>
+                        <p class="text-[10px] text-slate-300">Unicode-aware tokenization and emoji-to-sentiment mapping
+                            libraries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real-World Use Cases -->
+    <section id="impact" class="py-32 bg-brand-bg relative overflow-hidden border-t border-white/5">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-5xl font-black text-white mb-24" data-aos="fade-up">Impact Across Segments</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="cyber-card group" data-aos="zoom-in">
+                    <span
+                        class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-accent transition-colors"><i
+                            data-lucide="shopping-cart"></i></span>
+                    <h5 class="text-xl font-bold mb-4">E-Commerce</h5>
+                    <p class="text-xs text-slate-500">Detected flawed batch of keyboards from Twitter complaints within
+                        2h. Improved return rate by 30%.</p>
+                </div>
+                <div class="cyber-card group" data-aos="zoom-in" data-aos-delay="100">
+                    <span
+                        class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-pink transition-colors"><i
+                            data-lucide="hospital"></i></span>
+                    <h5 class="text-xl font-bold mb-4">Hospital Chain</h5>
+                    <p class="text-xs text-slate-500">Monitored patient wait-time sentiment. Identified high-stress
+                        shifts and optimized staffing levels.</p>
+                </div>
+                <div class="cyber-card group" data-aos="zoom-in" data-aos-delay="200">
+                    <span
+                        class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-cyan transition-colors"><i
+                            data-lucide="utensils"></i></span>
+                    <h5 class="text-xl font-bold mb-4">Restaurant Chain</h5>
+                    <p class="text-xs text-slate-500">Tracked reaction to "Vegan Burger" launch. Real-time feedback led
+                        to sauce recipe tweak in week 2.</p>
+                </div>
+                <div class="cyber-card group" data-aos="zoom-in" data-aos-delay="300">
+                    <span
+                        class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-purple transition-colors"><i
+                            data-lucide="smartphone"></i></span>
+                    <h5 class="text-xl font-bold mb-4">Mobile App</h5>
+                    <p class="text-xs text-slate-500">Automatic bug discovery via App Store reviews. Reduced patch cycle
+                        time from 15 days to 4 days.</p>
+                </div>
+                <div class="cyber-card group" data-aos="zoom-in" data-aos-delay="400">
+                    <span
+                        class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-orange transition-colors"><i
+                            data-lucide="banknote"></i></span>
+                    <h5 class="text-xl font-bold mb-4">Bank / Fintech</h5>
+                    <p class="text-xs text-slate-500">Sentiment-based stock market volatility alerting for crypto
+                        traders based on viral influencer posts.</p>
+                </div>
+                <div class="cyber-card group" data-aos="zoom-in" data-aos-delay="500">
+                    <span
+                        class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center mb-6 group-hover:bg-brand-green transition-colors"><i
+                            data-lucide="graduation-cap"></i></span>
+                    <h5 class="text-xl font-bold mb-4">University</h5>
+                    <p class="text-xs text-slate-500">Gauged student mood during exam periods. Deployed extra counselor
+                        capacity during stress spikes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap & Tag Cloud -->
+    <section id="roadmap" class="py-32 bg-brand-bg relative overflow-hidden">
+        <div class="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl lg:text-7xl font-black text-white mb-12">Next Frontiers</h2>
+                <div class="space-y-4">
+                    <div class="cyber-card flex items-center gap-6 border-brand-cyan/20">
+                        <span class="text-2xl font-black text-brand-cyan">2026</span>
+                        <div>
+                            <h6 class="text-white font-bold">Multilingual Expansion</h6>
+                            <p class="text-[10px] text-slate-500">Supporting Hindi, Spanish, and Arabic sentiment
+                                models.</p>
+                        </div>
+                    </div>
+                    <div class="cyber-card flex items-center gap-6">
+                        <span class="text-2xl font-black text-brand-pink">2026</span>
+                        <div>
+                            <h6 class="text-white font-bold">Aspect-Based Analysis</h6>
+                            <p class="text-[10px] text-slate-500">Drilling down into specific features (e.g. "Price" vs
+                                "Quality").</p>
+                        </div>
+                    </div>
+                    <div class="cyber-card flex items-center gap-6 border-brand-purple/20">
+                        <span class="text-2xl font-black text-brand-purple">2027</span>
+                        <div>
+                            <h6 class="text-white font-bold">Video & Audio Support</h6>
+                            <p class="text-[10px] text-slate-500">Processing TikTok/Reels and Podcast sentiment via
+                                Whisper.</p>
+                        </div>
+                    </div>
+                    <div class="cyber-card flex items-center gap-6 border-brand-accent/20">
+                        <span class="text-2xl font-black text-brand-accent">2027</span>
+                        <div>
+                            <h6 class="text-white font-bold">GPT-4 Insights</h6>
+                            <p class="text-[10px] text-slate-500">Generative recommendations for PR responses based on
+                                sentiment.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <div class="flex flex-wrap gap-4 items-center justify-center lg:justify-start">
+                    <span class="text-5xl font-black text-white opacity-20">NLP</span>
+                    <span class="text-3xl font-black text-brand-cyan">Transformers</span>
+                    <span class="text-6xl font-black text-brand-pink">BERT</span>
+                    <span class="text-2xl font-black text-slate-500">LSTM</span>
+                    <span class="text-4xl font-black text-white uppercase">Brand Monitoring</span>
+                    <span class="text-2xl font-black text-brand-purple italic">Social Streams</span>
+                    <span class="text-5xl font-black text-white opacity-40 italic underline">MLOps</span>
+                    <span class="text-3xl font-black text-brand-orange">Big Data</span>
+                    <span class="text-4xl font-black text-brand-green">95% Acc.</span>
+                    <span class="text-2xl font-black text-slate-500">Data Scraper</span>
+                    <span class="text-6xl font-black text-brand-accent italic">Next-Gen</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-20 bg-brand-bg border-t border-white/5 text-center">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl lg:text-6xl font-black text-white mb-8 tracking-tighter">Thank <span
+                    class="text-gradient-purple underline">You.</span></h2>
+            <p class="text-slate-500 italic font-medium text-lg mb-12">Ready for your Questions & Deep Tech Discussions.
+            </p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 border-t border-white/5 pt-12">
+                <span class="text-[10px] font-black uppercase text-slate-600 tracking-[0.4em]">Minor Research Project
+                    2025–26</span>
+                <div class="hidden md:block w-2 h-2 rounded-full bg-white/20"></div>
+                <span class="text-[10px] font-black uppercase text-slate-400">SentTrack AI Systems v1.0.4</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ once: true, duration: 800 });
+
+        // Chart Defaults
+        const chartDefaults = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false }
+            }
+        };
+
+        // BERT Chart
+        const bertCtx = document.getElementById('bertChart').getContext('2d');
+        new Chart(bertCtx, {
+            type: 'line',
+            data: {
+                labels: ['Epoch 1', 'Epoch 2', 'Epoch 3', 'Epoch 4', 'Epoch 5'],
+                datasets: [{
+                    label: 'Accuracy',
+                    data: [82, 88, 92, 94.5, 95.3],
+                    borderColor: '#22c55e',
+                    borderWidth: 3,
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(34, 197, 94, 0.05)'
+                }]
+            },
+            options: chartDefaults
+        });
+
+        // Dashboard Bar Chart
+        const barCtx = document.getElementById('dashboardBarChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                datasets: [{
+                    data: [1200, 1900, 1500, 2400, 2200, 3100, 2800],
+                    backgroundColor: '#4f46e5',
+                    borderRadius: 8
+                }]
+            },
+            options: chartDefaults
+        });
+
+        // Dashboard Donut
+        const donutCtx = document.getElementById('dashboardDonutChart').getContext('2d');
+        new Chart(donutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Positive', 'Negative', 'Neutral'],
+                datasets: [{
+                    data: [68, 20, 12],
+                    backgroundColor: ['#22c55e', '#ec4899', '#f97316'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                ...chartDefaults,
+                cutout: '80%'
+            }
+        });
+
+        // Navbar scroll effect
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'bg-brand-bg/95', 'shadow-2xl');
+                navbar.classList.remove('py-4', 'bg-transparent');
+            } else {
+                navbar.classList.add('py-4', 'bg-transparent');
+                navbar.classList.remove('py-2', 'bg-brand-bg/95', 'shadow-2xl');
+            }
+        });
+    </script>
+</body>
+
+</html>
